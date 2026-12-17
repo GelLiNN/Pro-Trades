@@ -64,9 +64,11 @@ namespace PT.Middleware
                 {
                     string msg = $"WARNING TipRanks.cs GetTipRanksResult Could not fetch API for symbol {symbol}";
                     Debug.WriteLine(msg);
+                    decimal iirComposite = Constants.CORE_IIR_HANDICAP_MODE_ENABLED ?
+                        Constants.IIR_HANDICAP : Constants.CORE_INVALID_COMP;
                     return new HedgeFundsResult
                     {
-                        RatingsComposite = Constants.CORE_INVALID_COMP,
+                        RatingsComposite = iirComposite,
                         RatingsBase = 0,
                         InsiderBonus = 0,
                         HoldingBonus = 0,

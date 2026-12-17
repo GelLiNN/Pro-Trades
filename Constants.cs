@@ -76,14 +76,15 @@ namespace PT
         public const decimal CORE_EXT_MODE_SNAP = 83.5M;
         public const bool CORE_EXT_MODE_ENABLED = true; // Extra post GRU composite mods mode (extreme circumstances)
         public const bool CORE_FUND_HANDICAP_MODE_ENABLED = false; // Mode used when YahooFinance API fails to get fundamentals data
+        public const bool CORE_IIR_HANDICAP_MODE_ENABLED = true; // Mode used when YahooFinance API fails to get fundamentals data
         // NOTE: remember to manually disqualify the earnings within attrition if FUND handicap enabled
         // NOTE: remember to manually disqualify mcaps below 500 million if FUND handicap enabled
         // NOTE: remember it is optional to adjust HS mods for FUND handicap mode
 
-        public const decimal CORE_HS1_MOD = 1.65M; // 0, .17, .65, .83, 1.11, 1.22 default, 3.11 CORE_EXT_MODE MAX
-        public const decimal CORE_HS2_MOD = 2.77M; // 0, .88, 1.33, 1.47, 1.56, 1.88 default, 3.33 CORE_EXT_MODE MAX
-        public const decimal CORE_HS3_MOD = 2.77M; // 0, .99, 1.33, 1.47, 1.65, 1.88 default, 3.33 CORE_EXT_MODE MAX
-        public const decimal CORE_HS4_MOD = 2.11M; // 0, .47, .83, 1.17, 1.33, 1.65 default, 3.33 CORE_EXT_MODE MAX
+        public const decimal CORE_HS1_MOD = 1.33M; // 0, .17, .65, .83, 1.11, 1.33 default, 3.11 CORE_EXT_MODE MAX
+        public const decimal CORE_HS2_MOD = 1.88M; // 0, .88, 1.33, 1.47, 1.56, 1.88 default, 3.33 CORE_EXT_MODE MAX
+        public const decimal CORE_HS3_MOD = 1.88M; // 0, .99, 1.33, 1.47, 1.65, 1.88 default, 3.33 CORE_EXT_MODE MAX
+        public const decimal CORE_HS4_MOD = 1.65M; // 0, .47, .83, 1.17, 1.33, 1.65 default, 3.33 CORE_EXT_MODE MAX
         public const decimal CORE_HS5_MOD = 1.56M; // .99, 1.47, 1.56, 1.74, 1.92 default, 2.56 CORE_EXT_MODE MAX
         public const decimal CORE_HS6_MOD = -2.22M; // -2.22, -.77 default, unused
 
@@ -99,7 +100,8 @@ namespace PT
         public const decimal FUND_EPS_MOD_UPPER_LIMIT = 37.0M;
         public const decimal FUND_PE_MOD_UPPER_LIMIT = 33.0M;
         public const decimal FUND_PE_MOD_LOWER_LIMIT = -20.0M;
-        public const decimal FUND_HANDICAP = 21.1M; // Constant applied during handicap mode, 17.7, 21.1 default
+        public const decimal FUND_HANDICAP = 21.1M; // Constant applied during fundamentals handicap mode, 17.7, 21.1 default
+        public const decimal IIR_HANDICAP = 55.0M; // Constant applied during IIR handicap mode, 17.7, 21.1 default
 
         // Dollar volume, price, and other default disqualification limits
         public static readonly decimal DEFAULT_VOLUME_USD_1D_LIMIT = 875000.0M;
