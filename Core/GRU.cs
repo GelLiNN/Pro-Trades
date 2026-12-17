@@ -27,124 +27,8 @@ namespace PT.Core
         /// <param name="macdComposite"></param> 
         /// <param name="bbandsComposite"></param>
         /// <param name="aroonComposite"></param>
-        /// <returns></returns>
-        public static (decimal cs, string hs) ParametrizeComposites(FundamentalsResult fr,
-            HedgeFundsResult hr, ShortInterestResult sr, decimal adxComposite, decimal obvComposite,
-            decimal macdComposite, decimal bbandsComposite, decimal aroonComposite)
-        {
-            decimal compositeScoreFinal = 0;
-            if (fr.FundamentalsComposite == Constants.CORE_INVALID_COMP && hr.RatingsComposite == Constants.CORE_INVALID_COMP)
-            {
-                //HS6 - RAW SIGNALS, RatingsComposite error & FundamentalsComposite error, 4th Generation
-                compositeScoreFinal = (adxComposite + aroonComposite + obvComposite + macdComposite +
-                    sr.ShortInterestComposite + bbandsComposite) / 6;
-                return (compositeScoreFinal + Constants.CORE_HS6_MOD, Constants.HS4);
-            }
-            else if (hr.RatingsComposite == Constants.CORE_INVALID_COMP && fr.FundamentalsComposite != Constants.CORE_INVALID_COMP)
-            {
-                //HS5 - FINANCIAL INSTRUMENTS, RatingsComposite error, 2nd Generation
-                compositeScoreFinal = (adxComposite + aroonComposite + obvComposite + macdComposite +
-                    sr.ShortInterestComposite + fr.FundamentalsComposite + bbandsComposite) / 7;
-                decimal hs5Mod = Constants.CORE_HS5_MOD;
-                hs5Mod += Constants.CORE_FUND_HANDICAP_MODE_ENABLED ? 0.25M : 0;
-                if (Constants.CORE_EXT_MODE_ENABLED) // extreme circumstances mode
-                {
-                    bool applyExtMod = compositeScoreFinal <= Constants.CORE_PRIME_GATE && bbandsComposite >= 70
-                        && macdComposite >= 70 && fr.FundamentalsComposite >= 50 && sr.ShortInterestComposite >= 60;
-                    hs5Mod = applyExtMod ? Constants.CORE_HS5_MOD * 2 : Constants.CORE_HS5_MOD;
-                    compositeScoreFinal += hs5Mod;
-                    return (applyExtMod && compositeScoreFinal > Constants.CORE_PRIME_GATE ?
-                        Math.Min(compositeScoreFinal, Constants.CORE_EXT_MODE_SNAP) + (GetRandomInt(0, 21) * .01M) :
-                        compositeScoreFinal, Constants.HS5);
-                }
-                return (compositeScoreFinal + Constants.CORE_HS5_MOD, Constants.HS5);
-            }
-            else if (fr.FundamentalsComposite == Constants.CORE_INVALID_COMP && hr.RatingsComposite != Constants.CORE_INVALID_COMP)
-            {
-                //HS4 - INSTITUTION DRIVEN, FundamentalsComposite error, 3rd Generation
-                compositeScoreFinal = (adxComposite + aroonComposite + obvComposite + macdComposite +
-                    sr.ShortInterestComposite + bbandsComposite + hr.RatingsComposite) / 7;
-                return (compositeScoreFinal + Constants.CORE_HS4_MOD, Constants.HS4);
-            }
-            else if (bbandsComposite > aroonComposite && aroonComposite < obvComposite)
-            {
-                //HS3 - BBANDS AROON SWAP, 3rd Generation
-                compositeScoreFinal = (adxComposite + bbandsComposite + obvComposite + macdComposite +
-                    sr.ShortInterestComposite + fr.FundamentalsComposite + hr.RatingsComposite) / 7;
-                decimal hs3Mod = Constants.CORE_HS3_MOD;
-                if (Constants.CORE_EXT_MODE_ENABLED) // extreme circumstances mode
-                {
-                    bool applyExtMod = compositeScoreFinal <= Constants.CORE_PRIME_GATE && bbandsComposite >= 70
-                        && fr.FundamentalsComposite >= 50 && hr.RatingsComposite >= 50 && sr.ShortInterestComposite >= 60;
-                    hs3Mod = applyExtMod ? Constants.CORE_HS3_MOD * 2 : Constants.CORE_HS3_MOD;
-                    compositeScoreFinal += hs3Mod;
-                    return (applyExtMod && compositeScoreFinal > Constants.CORE_PRIME_GATE ?
-                        Math.Min(compositeScoreFinal, Constants.CORE_EXT_MODE_SNAP) + (GetRandomInt(0, 21) * .01M) :
-                        compositeScoreFinal, Constants.HS3);
-                }
-                else
-                {
-                    return (compositeScoreFinal + hs3Mod, Constants.HS3);
-                }
-            }
-            else if (bbandsComposite > obvComposite && obvComposite < aroonComposite)
-            {
-                //HS2 - BBANDS OBV SWAP, 2nd Generation
-                compositeScoreFinal = (adxComposite + aroonComposite + bbandsComposite + macdComposite +
-                    sr.ShortInterestComposite + fr.FundamentalsComposite + hr.RatingsComposite) / 7;
-                decimal hs2Mod = Constants.CORE_HS2_MOD;
-                if (Constants.CORE_EXT_MODE_ENABLED) // extreme circumstances mode
-                {
-                    bool applyExtMod = compositeScoreFinal <= Constants.CORE_PRIME_GATE && bbandsComposite >= 70
-                        && fr.FundamentalsComposite >= 50 && hr.RatingsComposite >= 50 && sr.ShortInterestComposite >= 60;
-                    hs2Mod = applyExtMod ? Constants.CORE_HS2_MOD * 2 : Constants.CORE_HS2_MOD;
-                    compositeScoreFinal += hs2Mod;
-                    return (applyExtMod && compositeScoreFinal > Constants.CORE_PRIME_GATE ?
-                        Math.Min(compositeScoreFinal, Constants.CORE_EXT_MODE_SNAP) + (GetRandomInt(0, 21) * .01M) :
-                        compositeScoreFinal, Constants.HS2);
-                }
-                else
-                {
-                    return (compositeScoreFinal + hs2Mod, Constants.HS2);
-                }
-            }
-            else
-            {
-                //HS1 - PURE FORM, Original
-                compositeScoreFinal = (adxComposite + aroonComposite + obvComposite + macdComposite +
-                    sr.ShortInterestComposite + fr.FundamentalsComposite + hr.RatingsComposite) / 7;
-                compositeScoreFinal += bbandsComposite <= 33 ? -1 : 0;
-                decimal hs1Mod = Constants.CORE_HS1_MOD;
-                if (Constants.CORE_EXT_MODE_ENABLED) // extreme circumstances mode
-                {
-                    bool applyExtMod = compositeScoreFinal <= Constants.CORE_PRIME_GATE && macdComposite >= 75
-                        && fr.FundamentalsComposite >= 60 && hr.RatingsComposite >= 60 && sr.ShortInterestComposite >= 60;
-                    hs1Mod = applyExtMod ? Constants.CORE_HS1_MOD * 2 : Constants.CORE_HS1_MOD;
-                    compositeScoreFinal += hs1Mod;
-                    return (applyExtMod && compositeScoreFinal > Constants.CORE_PRIME_GATE ?
-                        Math.Min(compositeScoreFinal, Constants.CORE_EXT_MODE_SNAP) + (GetRandomInt(0, 21) * .01M) :
-                        compositeScoreFinal, Constants.HS1);
-                }
-                else
-                {
-                    return (compositeScoreFinal + hs1Mod, Constants.HS1);
-                }
-            }
-        }
-
-        /// <summary>
-        /// Calculate final prediction composite score decimal and prediction parameter set HS type string
-        /// </summary>
-        /// <param name="fr"></param>
-        /// <param name="hr"></param>
-        /// <param name="sr"></param>
-        /// <param name="adxComposite"></param>
-        /// <param name="obvComposite"></param>
-        /// <param name="macdComposite"></param> 
-        /// <param name="bbandsComposite"></param>
-        /// <param name="aroonComposite"></param>
         /// <returns>Dictionary of prediction scores and their types</returns>
-        public static Dictionary<string, decimal> ParametrizeCompositesNew(FundamentalsResult fr,
+        public static Dictionary<string, decimal> ParametrizeComposites(FundamentalsResult fr,
             HedgeFundsResult hr, ShortInterestResult sr, decimal adxComposite, decimal obvComposite,
             decimal macdComposite, decimal bbandsComposite, decimal aroonComposite)
         {
@@ -161,7 +45,8 @@ namespace PT.Core
             }
 
             //HS5 - FINANCIAL INSTRUMENTS, RatingsComposite error, 2nd Generation
-            if (hr.RatingsComposite == Constants.CORE_INVALID_COMP && fr.FundamentalsComposite != Constants.CORE_INVALID_COMP)
+            //if (hr.RatingsComposite == Constants.CORE_INVALID_COMP && fr.FundamentalsComposite != Constants.CORE_INVALID_COMP)
+            if (!fr.AssetType.Equals("equity", StringComparison.OrdinalIgnoreCase))
             {
                 decimal hs5Score = (adxComposite + aroonComposite + obvComposite + macdComposite +
                     sr.ShortInterestComposite + fr.FundamentalsComposite + bbandsComposite) / 7;
@@ -188,6 +73,9 @@ namespace PT.Core
                 paramSetScores.Add(Constants.HS5, hs5Score);
                 return paramSetScores;
             }
+
+            //IIR Handicap Mode for types other than HS5
+            hr.RatingsComposite = Constants.CORE_IIR_HANDICAP_MODE_ENABLED ? Constants.IIR_HANDICAP : hr.RatingsComposite;
 
             //HS4 - BBANDS ADX SWAP, 4th generation
             decimal hs4Score = (bbandsComposite + aroonComposite + obvComposite + macdComposite +

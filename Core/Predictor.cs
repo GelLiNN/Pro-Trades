@@ -65,7 +65,7 @@ namespace PT.Core
             long tipRanksStopMs = sw.ElapsedMilliseconds;
             long tipRanksMs = tipRanksStopMs - finraStopMs;
 
-            var paramSetScores = GRU.ParametrizeCompositesNew(fundResult, hfResult, shortResult, adxCompositeScore,
+            var paramSetScores = GRU.ParametrizeComposites(fundResult, hfResult, shortResult, adxCompositeScore,
                 obvCompositeScore, macdCompositeScore, bbandsCompositeScore, aroonCompositeScore);
             var maxScore = paramSetScores.OrderByDescending(kv => kv.Value).First();
 
@@ -323,11 +323,12 @@ namespace PT.Core
             return rank;
         }
 
+        // TODO: see if IIR Handicap requires fine tuning disqualification - most HS5s mcap disqualified
         private static bool IsDisqualifiedPrediction(CompositeScoreResult scoreResult)
         {
             decimal mcap = Convert.ToDecimal(scoreResult.MarketCap.Split(" ")[0]);
             string predictionType = scoreResult.ParameterSet.Split(" ")[0];
-            bool qualifiedMcap = (predictionType == Constants.HS5 && mcap == 0) ||
+            bool qualifiedMcap = ((predictionType == Constants.HS5) && mcap == 0) ||
                 mcap > Constants.DEFAULT_MCAP_D_LIMIT || Constants.CORE_FUND_HANDICAP_MODE_ENABLED;
             bool qualifiedHistDays = scoreResult.GRUHistoryDays >= Constants.DEFAULT_HISTORY_DAYS_LIMIT;
             return
