@@ -70,6 +70,7 @@ namespace PT.Core
                     hs5Mod += macdComposite >= 55 && bbandsComposite >= 70 ? .42M : 0;
                     hs5Score += hs5Mod;
                 }
+                hs5Score += Constants.INDEX_ETFS.Contains(symbol) ? Constants.CORE_BONUS - 1.5M : 0;
                 paramSetScores.Add(Constants.HS5, hs5Score);
                 return paramSetScores;
             }

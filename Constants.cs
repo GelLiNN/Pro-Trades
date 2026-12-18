@@ -39,8 +39,10 @@ namespace PT
         public static readonly string DEFAULT_DATA_PROVIDERS = "YahooFinance, Alpaca, FINRA, TipRanks";
         public static readonly string FORMAT_ROUND_2 = "0.00";
         public static readonly string FORMAT_CURRENCY = "C2";
-        public static readonly List<string> POPULAR_MEGA_CAPS = new List<string>
+        public static readonly List<string> POPULAR_MEGA_CAPS = new List<string> // Only used for IIR Handicap mode
             { "GOOGL", "AMZN", "META", "TSLA", "ORCL", "NVDA", "MSFT", "AAPL", "MU", "INTC", "MSTR" };
+        public static readonly List<string> INDEX_ETFS = new List<string>
+            { "SPY", "ONEQ", "IYY", "IWM", "VXX" }; // Used every day for Macro Signal System
 
         // Numbers
         public const decimal TEN_THOUSAND = 10000.0M;
