@@ -30,7 +30,7 @@ namespace PT.Core
         /// <returns>Dictionary of prediction scores and their types</returns>
         public static Dictionary<string, decimal> ParametrizeComposites(FundamentalsResult fr,
             HedgeFundsResult hr, ShortInterestResult sr, decimal adxComposite, decimal obvComposite,
-            decimal macdComposite, decimal bbandsComposite, decimal aroonComposite)
+            decimal macdComposite, decimal bbandsComposite, decimal aroonComposite, string symbol)
         {
             Dictionary<string, decimal> paramSetScores = new();
 
@@ -74,8 +74,17 @@ namespace PT.Core
                 return paramSetScores;
             }
 
-            //IIR Handicap Mode for types other than HS5
+            //IIR Handicap Mode for types other than HS5 - move to function - look for OI in 10k scan
+            //Theory - these are some of the things institutions and insiders would use to make decisions
             hr.RatingsComposite = Constants.CORE_IIR_HANDICAP_MODE_ENABLED ? Constants.IIR_HANDICAP : hr.RatingsComposite;
+            hr.RatingsComposite += Constants.CORE_IIR_HANDICAP_MODE_ENABLED && fr.FundamentalsComposite >= 60 ? 7 : 0;
+            hr.RatingsComposite += Constants.CORE_IIR_HANDICAP_MODE_ENABLED && fr.FundamentalsComposite >= 90 ? 7 : 0;
+            hr.RatingsComposite += Constants.CORE_IIR_HANDICAP_MODE_ENABLED && fr.FundamentalsComposite <= 30 ? -11 : 0;
+            hr.RatingsComposite += Constants.CORE_IIR_HANDICAP_MODE_ENABLED && fr.AveragePE > 0 && fr.AveragePE < 16 ? Constants.CORE_BONUS - 2 : -1;
+            hr.RatingsComposite += Constants.CORE_IIR_HANDICAP_MODE_ENABLED && fr.PriceToBook > 0 && fr.PriceToBook < 3 ? Constants.CORE_BONUS - 2 : -1;
+            hr.RatingsComposite += Constants.CORE_IIR_HANDICAP_MODE_ENABLED && Constants.POPULAR_MEGA_CAPS.Contains(symbol) ? Constants.CORE_BONUS : 0;
+            hr.RatingsComposite += Constants.CORE_IIR_HANDICAP_MODE_ENABLED && fr.OpenInterest > 0 ? Constants.CORE_BONUS : 0;
+            hr.RatingsComposite += Constants.CORE_IIR_HANDICAP_MODE_ENABLED && fr.OpenInterest < 0 ? Constants.CORE_PENALTY + 1 : 0;
 
             //HS4 - BBANDS ADX SWAP, 4th generation
             decimal hs4Score = (bbandsComposite + aroonComposite + obvComposite + macdComposite +
@@ -1182,6 +1191,7 @@ namespace PT.Core
                 decimal bookValue = 0;
                 decimal marketCap = 0;
                 decimal sharesOutstanding = -1;
+                decimal openInterest = 0;
                 decimal divRate = 0;
                 decimal divYield = 0;
                 decimal postMarketPrice = 0;
@@ -1210,6 +1220,7 @@ namespace PT.Core
                         bookValue = Convert.ToDecimal(quote.BookValue);
                         marketCap = Convert.ToDecimal(quote.MarketCap);
                         sharesOutstanding = Convert.ToDecimal(quote.SharesOutstanding);
+                        openInterest = Convert.ToDecimal(quote.OpenInterest);
                         divRate = quote.DividendRate;
                         divYield = Convert.ToDecimal(quote.DividendYield);
                         netAssets = Convert.ToDecimal(quote.NetAssets);
@@ -1424,6 +1435,7 @@ namespace PT.Core
                     GrowthPE = growthPE,
                     DivRate = divRate,
                     DivYield = divYield,
+                    OpenInterest = openInterest,
                     NextEarningsDate = nextEarningsDate,
                     PrevEarningsDate = prevEarningsDate,
                     AveragePrice200Day = history.AveragePrice200Day,

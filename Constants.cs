@@ -39,6 +39,8 @@ namespace PT
         public static readonly string DEFAULT_DATA_PROVIDERS = "YahooFinance, Alpaca, FINRA, TipRanks";
         public static readonly string FORMAT_ROUND_2 = "0.00";
         public static readonly string FORMAT_CURRENCY = "C2";
+        public static readonly List<string> POPULAR_MEGA_CAPS = new List<string>
+            { "GOOGL", "AMZN", "META", "TSLA", "ORCL", "NVDA", "MSFT", "AAPL", "MU", "INTC", "MSTR" };
 
         // Numbers
         public const decimal TEN_THOUSAND = 10000.0M;
@@ -101,7 +103,7 @@ namespace PT
         public const decimal FUND_PE_MOD_UPPER_LIMIT = 33.0M;
         public const decimal FUND_PE_MOD_LOWER_LIMIT = -20.0M;
         public const decimal FUND_HANDICAP = 21.1M; // Constant applied during fundamentals handicap mode, 17.7, 21.1 default
-        public const decimal IIR_HANDICAP = 55.0M; // Constant applied during IIR handicap mode, 17.7, 21.1 default
+        public const decimal IIR_HANDICAP = 55 + CORE_BONUS - 3; // Constant applied during IIR handicap mode, 17.7, 21.1 default
 
         // Dollar volume, price, and other default disqualification limits
         public static readonly decimal DEFAULT_VOLUME_USD_1D_LIMIT = 875000.0M;

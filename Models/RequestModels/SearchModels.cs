@@ -145,6 +145,7 @@ namespace PT.Models.RequestModels
         public decimal GrowthPE { get; set; }
         public decimal DivRate { get; set; }
         public decimal DivYield { get; set; }
+        public decimal OpenInterest { get; set; }
         public DateTime? NextEarningsDate { get; set; }
         public DateTime? PrevEarningsDate { get; set; }
         public decimal AveragePrice200Day { get; set; }
