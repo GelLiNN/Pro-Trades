@@ -83,6 +83,7 @@ namespace PT.Core
             hr.RatingsComposite += Constants.CORE_IIR_HANDICAP_MODE_ENABLED && fr.FundamentalsComposite <= 30 ? -11 : 0;
             hr.RatingsComposite += Constants.CORE_IIR_HANDICAP_MODE_ENABLED && fr.AveragePE > 0 && fr.AveragePE < 16 ? Constants.CORE_BONUS - 2 : -1;
             hr.RatingsComposite += Constants.CORE_IIR_HANDICAP_MODE_ENABLED && fr.PriceToBook > 0 && fr.PriceToBook < 3 ? Constants.CORE_BONUS - 2 : -1;
+            hr.RatingsComposite += Constants.CORE_IIR_HANDICAP_MODE_ENABLED && fr.MarketCap > (Constants.ONE_BILLION * 10) ? Constants.CORE_BONUS - 2 : 0;
             hr.RatingsComposite += Constants.CORE_IIR_HANDICAP_MODE_ENABLED && Constants.POPULAR_MEGA_CAPS.Contains(symbol) ? Constants.CORE_BONUS : 0;
             hr.RatingsComposite += Constants.CORE_IIR_HANDICAP_MODE_ENABLED && fr.OpenInterest > 0 ? Constants.CORE_BONUS : 0;
             hr.RatingsComposite += Constants.CORE_IIR_HANDICAP_MODE_ENABLED && fr.OpenInterest < 0 ? Constants.CORE_PENALTY + 1 : 0;
