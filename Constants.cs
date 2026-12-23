@@ -75,7 +75,7 @@ namespace PT
         public const decimal CORE_PRIME_GATE = 83.0M;
         public const decimal CORE_PCM_GATE = 87.7M;
         public const decimal CORE_PRIME_RND_LIMIT = 82.8M; // If CS 82.8 or higher, round up to Prime
-        public const decimal CORE_SIGNAL_MOD = 4.11M; // Default 2.17, 2.77, 3.56, 3.74, 3.92, max bullmarket 2.0, max bearmarket 5.0
+        public const decimal CORE_SIGNAL_MOD = 3.92M; // Default 2.17, 2.77, 3.56, 3.74, 3.92, max bullmarket 2.0, max bearmarket 5.0
         public const decimal CORE_AVG_WEEK_DIFF_PERCENT = 0.03M;
         public const decimal CORE_EXT_MODE_SNAP = 83.5M;
         public const bool CORE_EXT_MODE_ENABLED = true; // Extra post GRU composite mods mode (extreme circumstances)
@@ -88,7 +88,7 @@ namespace PT
         public const decimal CORE_HS1_MOD = 1.33M; // 0, .17, .65, .83, 1.11, 1.33 default, 3.11 CORE_EXT_MODE MAX
         public const decimal CORE_HS2_MOD = 1.88M; // 0, .88, 1.33, 1.47, 1.56, 1.88 default, 3.33 CORE_EXT_MODE MAX
         public const decimal CORE_HS3_MOD = 1.88M; // 0, .99, 1.33, 1.47, 1.65, 1.88 default, 3.33 CORE_EXT_MODE MAX
-        public const decimal CORE_HS4_MOD = 1.65M; // 0, .47, .83, 1.17, 1.33, 1.65 default, 3.33 CORE_EXT_MODE MAX
+        public const decimal CORE_HS4_MOD = 1.33M; // 0, .47, .83, 1.17, 1.33, 1.65 default, 3.33 CORE_EXT_MODE MAX
         public const decimal CORE_HS5_MOD = 1.56M; // .99, 1.47, 1.56, 1.74, 1.92 default, 2.56 CORE_EXT_MODE MAX
         public const decimal CORE_HS6_MOD = -2.22M; // -2.22, -.77 default, unused
 
